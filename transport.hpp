@@ -87,8 +87,6 @@ inline Candidate buildSlotAssignment(const Instance& in, long double travelWeigh
 inline Outcome slotTransportSeed(const Instance& in, const Options& options, long double weight,
                                   int forcedBias = 99, int forcedBatch = 0) {
     Candidate candidate = buildSlotAssignment(in, weight);
-    candidate.phaseAware = true;
-    candidate.phaseLookahead = options.phaseLookahead == 1;
     Outcome best;
     long long evaluations = 0;
     for (int batch = forcedBatch > 0 ? forcedBatch : std::max(1, in.C - 1); batch <= in.C; ++batch) {
